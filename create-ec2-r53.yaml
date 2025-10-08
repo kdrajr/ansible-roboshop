@@ -3,9 +3,9 @@
   connection: local
   become: yes
   vars:
-    ami_id: 
-    sg_id: 
-    zone_id: 
+    ami_id: ami-09c813fb71547fc4f
+    sg_id: sg-0f01e6396107117bf
+    zone_id: Z0975378N0ET60VBIODO
     domain_name: sniggie.fun
   
   tasks:
