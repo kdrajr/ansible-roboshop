@@ -32,6 +32,6 @@
         record: "{{ item.item }}.{{ domain_name }}"
         type: A
         ttl: 1
-        value: "{{ var }}"
+        value: "{{ ec2_info.instances[0].private_ip_address }}"
         overwrite: yes
         loop: "{{ ec2_info.results }}"
