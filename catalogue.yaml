@@ -93,8 +93,8 @@
 
 - name: Start and enable catalogue service
   ansible.builtin.systemd_service:
-    daemon_reload: yes
     name: catalogue
     state: restarted
     enabled: yes
+    daemon_reload: yes
     
