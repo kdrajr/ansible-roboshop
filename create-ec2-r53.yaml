@@ -29,7 +29,8 @@
         type: A
         ttl: 1
         value: "{{ item.instances[0].private_ip_address }}"
-        overwrite: true
+        overwrite: 
+      when: item.item != "frontend"
       loop: "{{ ec2_output.results }}"
 
 
