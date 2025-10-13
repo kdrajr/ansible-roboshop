@@ -7,6 +7,7 @@
     sg_id: sg-0f01e6396107117bf
     zone_id: Z0975378N0ET60VBIODO
     domain_name: sniggie.fun
+    instances:
   
   tasks:
     - name: create ec2 instance
