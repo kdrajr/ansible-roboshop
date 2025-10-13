@@ -15,12 +15,12 @@
       
   - name: remove default nginx content
     ansible.builtin.file:
-      path: /usr/share/nginx/html
+      path: /usr/share/nginx/html/
       state: absent
 
   - name: create html directory
     ansible.builtin.file:
-      path: /usr/share/nginx/html
+      path: /usr/share/nginx/html/
       state: directory
         
 
@@ -39,7 +39,7 @@
   - name: extract frontend file to html direcory
     ansible.builtin.unarchive:
       src: /tmp/frontend.zip
-      dest: usr/share/nginx/html
+      dest: usr/share/nginx/html/
       remote_src: yes
 
   - name: Delete default nginx conf file
