@@ -22,7 +22,7 @@
 
     - name: Display instance details
       ansible.builtin.debug:
-        msg: "ec2_info.results.instances[0].private_ip_address"
+        msg: "{{ ec2_info.results.instances[0].private_ip_address }}"
 
 
     - name: create route53 record
