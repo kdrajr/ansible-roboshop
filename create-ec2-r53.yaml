@@ -1,7 +1,7 @@
 - name: create ec2 instance and route53
   hosts: local
   connection: local
-  become: yes
+  #become: yes
   vars:
     ami_id: ami-09c813fb71547fc4f
     sg_id: sg-0f01e6396107117bf
@@ -21,8 +21,8 @@
       register: ec2_info
 
     - name: Display instance details
-      debug:
-        var: ec2_info.instances[0].private_ip_address
+      ansible.builtin.debug:
+        msg: "ec2_info.results.instances[0].private_ip_address"
 
 
     - name: create route53 record
@@ -32,6 +32,6 @@
         record: "{{ item.item }}.{{ domain_name }}"
         type: A
         ttl: 1
-        value: "{{ ec2_info.instances[0].private_ip_address }}"
+        value: "{{ item.instances[0].private_ip_address }}"
         overwrite: yes
         loop: "{{ ec2_info.results }}"
