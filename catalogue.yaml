@@ -91,10 +91,10 @@
   #   when: catalogue_output.stdout | int < 0
 
 
-- name: Start and enable catalogue service
-  ansible.builtin.systemd_service:
-    name: catalogue
-    state: restarted
-    enabled: yes
-    daemon_reload: yes
+  - name: Start and enable catalogue service
+    ansible.builtin.systemd_service:
+      name: catalogue
+      state: restarted
+      enabled: yes
+      daemon_reload: yes
     
