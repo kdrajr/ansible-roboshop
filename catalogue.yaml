@@ -45,7 +45,7 @@
       url: "https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip "
       dest: "/tmp/catalogue.zip"
 
-  - name: extract app file to app direcory
+  - name: extract cataalogue file to app direcory
     ansible.builtin.unarchive:
       src: /tmp/catalogue.zip
       dest: /app
@@ -70,7 +70,7 @@
   - name: install mongodb client
     ansible.builtin.dnf:
       name: mongodb-mongosh
-      state: 
+      state: present
       
   # - name: connnect to mongodb catalogue
   #   ansible.builtin.command: mongosh mongodb.daws86s.fun --quiet --eval "db.getMongo().getDBNames().indexOf('catalogue')"
