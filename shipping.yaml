@@ -68,6 +68,8 @@
       
   - name: load mysql schema
     community.mysql.mysql_db:
+      state: import
+      name: all
       login_host: mysql.sniggie.fun
       login_user: root
       login_password: RoboShop@1 
