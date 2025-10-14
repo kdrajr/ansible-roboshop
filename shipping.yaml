@@ -46,12 +46,12 @@
       remote_src: yes
 
   - name: install dependencies
-    community.builtin.command: mvn clean package
+    ansible.builtin.command: mvn clean package
     args:
       chdir: /app
 
   - name: rename shipping jar file
-    community.builtin.command: mv target/shipping-1.0.jar shipping.jar  
+    ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar  
     args:
       chdir: /app
       
