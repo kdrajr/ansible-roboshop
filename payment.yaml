@@ -2,15 +2,15 @@
   hosts: payment
   become: yes
   tasks: 
-    - name: install python3
+    - name: install python packages
       ansible.builtin.dnf:
-        name: python3
+        name: "{{ item }}"
         state: present
-
-    - name: install python3-devel
-      ansible.builtin.dnf:
-        name: python3-devel
-        state: present 
+      loop:
+        - python3
+        - gcc
+        - python3-devel
+ 
 
     - name: create system user
       ansible.builtin.user:
