@@ -2,11 +2,11 @@
   hosts: localhost
   connection: local
   tasks:
-    - name: install ansible
-      ansible.builtin.dnf:
-        name: ansible
-        state: present
-      become: yes
+    # - name: install ansible
+    #   ansible.builtin.dnf:
+    #     name: ansible
+    #     state: present
+    #   become: yes
 
     - name: install ansible
       ansible.builtin.pip:
