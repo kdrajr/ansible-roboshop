@@ -68,9 +68,12 @@
 
   - name: install mysql python libraries
     ansible.builtin.pip:
-      name: PyMySQL
+      name: "{{ item }}"
       state: present
       executable: pip3.9
+    loop:
+      - PyMySQL
+      - cryptography
       
   - name: load mysql schema
     community.mysql.mysql_db:
