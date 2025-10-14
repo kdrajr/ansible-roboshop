@@ -65,6 +65,12 @@
     ansible.builtin.dnf:
       name: mysql
       state: present
+
+  - name: install mysql python libraries
+    ansible.builtin.pip:
+      name: PyMySQL
+      state: present
+      executable: pip3.9
       
   - name: load mysql schema
     community.mysql.mysql_db:
